@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - Student Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">StudyMate ✨</h2>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="active">🏠 Dashboard</a>
+            <a href="#tasks">✅ My Tasks</a>
+            <a href="#timetable">📚 Timetable</a>
+            <a href="#focus">⏰ Focus Timer</a>
+            <a href="#notes">📝 My Notes</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Study Smart.</p>
+            <p>Stay Consistent. 💜</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="dashboard">
+
+        <!-- Header -->
+        <header class="top-header">
+            <div>
+                <h1>Welcome to StudyMate! 👋</h1>
+                <p>Organize your studies and achieve your goals.</p>
+            </div>
+            <div class="profile">🎓 Student</div>
+        </header>
+
+
+
+<div class="summary-cards">
+
+    <div class="summary-card">
+        <h3>📚 Total Tasks</h3>
+        <p id="dashboardTotalTasks">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>🌸 Completed</h3>
+        <p id="dashboardCompletedTasks">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>⏳ Pending</h3>
+        <p id="dashboardPendingTasks">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>📅 Today's Date</h3>
+        <p id="todayDate">--</p>
+    </div>
+
+</div>
+
+
+
+        <!-- Dashboard Overview -->
+        <section class="overview">
+            <h2>My Study Dashboard</h2>
+
+            <div class="dashboard-grid">
+
+                <!-- Task Manager -->
+                <div class="dashboard-card task-section" id="tasks">
+                    <h2>My Tasks ✅</h2>
+
+                    <div class="task-input">
+                        <input type="text" id="taskInput"
+                               placeholder="Enter your task">
+                        <button onclick="addTask()">Add Task</button>
+                    </div>
+
+                    <ul id="taskList"></ul>
+                </div>
+
+                <!-- Progress Tracker -->
+                <div class="dashboard-card progress-section">
+                    <h2>My Study Progress 📊</h2>
+
+                    <p>Total Tasks:
+                        <span id="totalTasks">0</span>
+                    </p>
+
+                    <p>Completed:
+                        <span id="completedTasks">0</span>
+                    </p>
+
+                    <p>Pending:
+                        <span id="pendingTasks">0</span>
+                    </p>
+
+                    <h3 id="progressText">0% Completed</h3>
+
+                    <div class="progress-bar">
+                        <div id="progressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Timetable -->
+                <div class="dashboard-card timetable-section"
+                     id="timetable">
+
+                    <h2>My Study Timetable 📚</h2>
+
+                    <input type="text" id="subject"
+                           placeholder="Enter subject">
+
+                    <input type="time" id="startTime">
+
+                    <input type="time" id="endTime">
+
+                    <button onclick="addSchedule()">
+                        Add Schedule
+                    </button>
+
+                    <div id="scheduleList"></div>
+                </div>
+
+                <!-- Focus Timer -->
+                <div class="dashboard-card timer-section"
+                     id="focus">
+
+                    <h2>Focus Time ⏰</h2>
+
+                    <p>Choose Your Study Time</p>
+
+                    <div class="timer-settings">
+                        <input type="number" id="minutes"
+                               placeholder="Minutes" min="0"
+                               max="180" value="25">
+
+                        <input type="number" id="seconds"
+                               placeholder="Seconds" min="0"
+                               max="59" value="0">
+                    </div>
+
+                    <h1 id="timer">25:00</h1>
+
+                    <button onclick="startTimer()">Start</button>
+                    <button onclick="pauseTimer()">Pause</button>
+                    <button onclick="resetTimer()">Reset</button>
+
+                    <p>Stay Focused. Reach Your Goals! 💜</p>
+                </div>
+
+                <!-- Notes -->
+                <div class="dashboard-card notes-section"
+                     id="notes">
+
+                    <h2>My Study Notes 📝</h2>
+
+                    <textarea id="noteInput"
+                        placeholder="Write your study notes here..."></textarea>
+
+                    <button onclick="addNote()">Save Note</button>
+
+                    <div id="notesList"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            Made with 💜 for productive students.
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
